@@ -78,15 +78,15 @@ public class MainActivity extends Activity {
             ByteBuffer bb=ByteBuffer.allocateDirect(cube.length*4).order(ByteOrder.nativeOrder());vertices=bb.asFloatBuffer();vertices.put(cube).position(0);
         }
         public void onSurfaceChanged(javax.microedition.khronos.opengles.GL10 gl,int w,int h){GLES20.glViewport(0,0,w,h);}
-        float[] identity(){float[] m=new float[16];Matrix.setIdentityM(m,0);return m;}
+        float[] identity(){float[] m=new float[16];android.opengl.Matrix.setIdentityM(m,0);return m;}
         void draw(float x,float y,float z,float sx,float sy,float sz,float r,float g,float b,float[] vp){
-            float[] m=identity();Matrix.translateM(m,0,x,y,z);Matrix.scaleM(m,0,sx,sy,sz);float[] out=new float[16];Matrix.multiplyMM(out,0,vp,0,m,0);
+            float[] m=identity();android.opengl.Matrix.translateM(m,0,x,y,z);android.opengl.Matrix.scaleM(m,0,sx,sy,sz);float[] out=new float[16];android.opengl.Matrix.multiplyMM(out,0,vp,0,m,0);
             GLES20.glUniformMatrix4fv(GLES20.glGetUniformLocation(program,"m"),1,false,out,0);GLES20.glUniform4f(color,r,g,b,1);
             vertices.position(0);GLES20.glVertexAttribPointer(pos,3,GLES20.GL_FLOAT,false,0,vertices);GLES20.glEnableVertexAttribArray(pos);GLES20.glDrawArrays(GLES20.GL_TRIANGLES,0,36);
         }
         public void onDrawFrame(javax.microedition.khronos.opengles.GL10 gl){
             px+=joyX*.11f;pz+=joyY*.11f;GLES20.glClear(GLES20.GL_COLOR_BUFFER_BIT|GLES20.GL_DEPTH_BUFFER_BIT);GLES20.glUseProgram(program);
-            float[] p=new float[16],v=identity(),vp=new float[16];Matrix.perspectiveM(p,0,62,1.65f,.1f,250);Matrix.setLookAtM(v,0,px,5,pz+10,px,0,pz,0,1,0);Matrix.multiplyMM(vp,0,p,0,v,0);
+            float[] p=new float[16],v=identity(),vp=new float[16];android.opengl.Matrix.perspectiveM(p,0,62,1.65f,.1f,250);android.opengl.Matrix.setLookAtM(v,0,px,5,pz+10,px,0,pz,0,1,0);android.opengl.Matrix.multiplyMM(vp,0,p,0,v,0);
             draw(0,-1,0,90,1,90,.37f,.29f,.19f,vp);
             for(int i=0;i<22;i++){float x=(float)Math.sin(i*17.3)*42,z=(float)Math.cos(i*11.7)*42;draw(x,1,z,2.4f,2,2.4f,.48f,.41f,.31f,vp);}
             for(int i=0;i<35;i++){float x=(float)Math.sin(i*7.1)*65,z=(float)Math.cos(i*13.2)*65;draw(x,1.2f,z,.8f,1.2f,.8f,.18f,.25f,.15f,vp);}
