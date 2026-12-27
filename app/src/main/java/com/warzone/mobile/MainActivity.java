@@ -71,7 +71,7 @@ public class MainActivity extends Activity {
         String fs="precision mediump float; uniform vec4 c; void main(){gl_FragColor=c;}";
         void setControl(float x,float y,boolean f){joyX=x;joyY=y;fire=f;}
         int shader(int type,String src){int s=GLES20.glCreateShader(type);GLES20.glShaderSource(s,src);GLES20.glCompileShader(s);return s;}
-        public void onSurfaceCreated(javax.microedition.khronos.egl.EGLConfig c){
+        public void onSurfaceCreated(javax.microedition.khronos.opengles.GL10 gl, javax.microedition.khronos.egl.EGLConfig c){
             program=GLES20.glCreateProgram();GLES20.glAttachShader(program,shader(35633,vs));GLES20.glAttachShader(program,shader(35632,fs));GLES20.glLinkProgram(program);
             pos=GLES20.glGetAttribLocation(program,"a");color=GLES20.glGetUniformLocation(program,"c");
             GLES20.glEnable(GLES20.GL_DEPTH_TEST);GLES20.glClearColor(.48f,.59f,.66f,1);
